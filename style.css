@@ -1,0 +1,303 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #0b0b0b;
+    color: #fff;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px rgba(0, 219, 222, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(252, 0, 255, 0.7); }
+    100% { box-shadow: 0 0 5px rgba(0, 219, 222, 0.4); }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+/* ===== LOGO ===== */
+.logo img {
+    width: 120px;
+    border-radius: 10px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.1) rotate(2deg);
+    box-shadow: 0 0 25px rgba(252, 0, 255, 0.4);
+}
+
+/* ===== SEARCH BAR ===== */
+.search {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    animation: fadeIn 1.2s ease forwards;
+}
+
+.search input[type="text"] {
+    width: 250px;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.search input[type="text"]:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 8px rgba(0, 219, 222, 0.5);
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    margin-top: 15px;
+    animation: fadeIn 1.4s ease forwards;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 8px 15px;
+    border-radius: 5px;
+    position: relative;
+    transition: color 0.4s, background-color 0.4s;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, #00c6ff, #fc00ff);
+    transition: width 0.4s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+nav ul li a:hover {
+    color: #00dbde;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #0f0f0f 0%, #191919 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    animation: fadeIn 1.6s ease forwards;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #00dbde, #fc00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    color: #ccc;
+    font-size: 18px;
+    animation: fadeIn 2s ease forwards;
+}
+
+.hero button {
+    background: linear-gradient(90deg, #00dbde, #fc00ff);
+    border: none;
+    color: #fff;
+    padding: 12px 35px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: glow 3s infinite ease-in-out;
+}
+
+.hero button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(252, 0, 255, 0.6);
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+    padding: 80px 20px;
+    text-align: center;
+    animation: fadeIn 2s ease forwards;
+}
+
+.gallery h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #00dbde;
+    position: relative;
+}
+
+.gallery h2::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #00dbde, #fc00ff);
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gallery img {
+    width: 260px;
+    border-radius: 15px;
+    margin: 15px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(0, 219, 222, 0.8);
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 80px 20px;
+    text-align: center;
+    animation: fadeIn 2.2s ease forwards;
+}
+
+.contact h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #fc00ff;
+}
+
+.contact form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact input,
+.contact textarea {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    outline: none;
+    font-size: 16px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 10px rgba(252, 0, 255, 0.4);
+}
+
+.contact textarea {
+    resize: none;
+    height: 120px;
+}
+
+.contact button {
+    background: linear-gradient(90deg, #00dbde, #fc00ff);
+    border: none;
+    padding: 12px;
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: glow 3s infinite ease-in-out;
+}
+
+.contact button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 219, 222, 0.8);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #0f0f0f;
+    color: #ccc;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    animation: fadeIn 2.5s ease forwards;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .gallery img {
+        width: 85%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .search input[type="text"] {
+        width: 80%;
+    }
+
+    .contact form {
+        width: 90%;
+    }
+}
